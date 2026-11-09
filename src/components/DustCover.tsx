@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface DustCoverProps {
-  /** Per-item "Pardon our dust" statement, shown on the plaque and read to screen readers. */
+  /** Per-item "Pardon our dust" statement, shown as a quote under the poster and read to screen readers. */
   statement: string;
   /** Pinkie poster image, e.g. "/images/pinkie-dust-1.webp". */
   imageSrc: string;
@@ -50,23 +50,22 @@ export default function DustCover({ statement, imageSrc, imageAlt = 'Pinkie' }: 
         ))}
       </div>
 
-      {/* Pinkie poster, taped to the top-right corner of the boards. */}
-      <div
+      {/* Pinkie poster, taped to the top-right corner of the boards,
+          with its statement as a quoted caption right underneath it. */}
+      <figure
         aria-hidden="true"
-        className="absolute right-3 top-3 w-[76px] rotate-[4deg] border border-white bg-black"
+        className="absolute right-3 top-3 w-[132px] rotate-[4deg] border border-white bg-black"
       >
         {/* Tape strips holding the poster up. */}
-        <span className="absolute -top-2 left-1 h-3 w-7 -rotate-[30deg] bg-white/70" />
-        <span className="absolute -top-2 right-1 h-3 w-7 rotate-[30deg] bg-white/70" />
+        <span className="absolute -top-2 left-2 h-3 w-7 -rotate-[30deg] bg-white/70" />
+        <span className="absolute -top-2 right-2 h-3 w-7 rotate-[30deg] bg-white/70" />
         <img src={imageSrc} alt="" className="block h-auto w-full" loading="lazy" />
-      </div>
-
-      {/* Statement plaque, centered over the boards. */}
-      <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 border border-[#FF1E89] bg-[#050505] px-4 py-3 text-center">
-        <p className="text-sm font-black uppercase leading-snug tracking-wide text-white">
-          {statement}
-        </p>
-      </div>
+        <blockquote className="border-t border-[#FF1E89] px-2 py-2">
+          <p className="text-center text-[11px] font-bold italic leading-snug text-white">
+            &ldquo;{statement}&rdquo;
+          </p>
+        </blockquote>
+      </figure>
 
       {/* Screen-reader-only duplicate of the poster description; the visible
           statement is already announced via role="status" + aria-label. */}
