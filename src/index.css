@@ -698,6 +698,14 @@ body.light-mode.high-contrast {
   box-shadow: 0 0 15px color-mix(in srgb, var(--cb-accent, #00E5FF) 50%, transparent) !important;
 }
 
+/* The Sensory Suite panel is CSS-resizable on desktop, but the resize
+   handle is invisible and unusable on touch. Never offer it there. */
+@media (pointer: coarse) {
+  .dd-resizable {
+    resize: none !important;
+  }
+}
+
 /* =========================================
    TYPED COLOR-VISION PALETTES
    Selecting a palette re-palettes the whole UI for that deficiency type.
