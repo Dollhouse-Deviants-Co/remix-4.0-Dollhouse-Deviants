@@ -706,6 +706,16 @@ body.light-mode.high-contrast {
   }
 }
 
+/* Deviant Multimedia Engine — player focus mode: turns off animations,
+   sliding windows and motion inside the player only. (The site-wide
+   Safe Motion setting already kills motion everywhere via .reduce-motion.) */
+.dme-focus-mode *,
+.dme-focus-mode *::before,
+.dme-focus-mode *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* =========================================
    TYPED COLOR-VISION PALETTES
    Selecting a palette re-palettes the whole UI for that deficiency type.

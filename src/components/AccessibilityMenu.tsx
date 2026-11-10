@@ -15,7 +15,7 @@ import { Settings, Brain } from 'lucide-react';
  */
 export default function AccessibilityMenu() {
   const [isOpen, setIsOpen] = useState(false);
-  const { focusMode, toggleFocus, reduceMotion, toggleMotion, dyslexicFont, toggleFont, highContrast, toggleContrast, colorBlindPalette, setColorBlindPalette, lightMode, toggleLightMode, isSimplifiedMode, toggleSimplifiedMode, tooltipsEnabled, toggleTooltips } = useAccess();
+  const { focusMode, toggleFocus, reduceMotion, toggleMotion, dyslexicFont, toggleFont, highContrast, toggleContrast, colorBlindPalette, setColorBlindPalette, lightMode, toggleLightMode, isSimplifiedMode, toggleSimplifiedMode, tooltipsEnabled, toggleTooltips, videoPalette, setVideoPalette, dmeFocusMode, toggleDmeFocusMode } = useAccess();
   const boxRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -190,6 +190,41 @@ export default function AccessibilityMenu() {
               </div>
             </fieldset>
             <Toggle label="Light Theme" active={lightMode} onClick={toggleLightMode} />
+            <fieldset className="w-full text-left p-4 rounded-lg border bg-zinc-800 border-zinc-700">
+              <legend className="px-1 text-xs font-bold text-zinc-400 uppercase tracking-widest">
+                Video Palette (Multimedia Engine)
+              </legend>
+              <div className="mt-1 flex flex-col gap-2">
+                <PaletteOption
+                  id="site"
+                  label="Follow site palette"
+                  hint="Video uses the Color Vision Palette above"
+                  selected={videoPalette === 'site'}
+                  tooltipsOn={tooltipsEnabled}
+                  onSelect={() => setVideoPalette('site')}
+                />
+                {COLOR_BLIND_PALETTES.filter((p) => p.id !== 'none').map((p) => (
+                  <PaletteOption
+                    key={p.id}
+                    id={p.id}
+                    label={p.label}
+                    hint={p.hint}
+                    selected={videoPalette === p.id}
+                    tooltipsOn={tooltipsEnabled}
+                    onSelect={() => setVideoPalette(p.id)}
+                  />
+                ))}
+                <PaletteOption
+                  id="none"
+                  label="Off (no video palette)"
+                  hint="Video plays unfiltered"
+                  selected={videoPalette === 'none'}
+                  tooltipsOn={tooltipsEnabled}
+                  onSelect={() => setVideoPalette('none')}
+                />
+              </div>
+            </fieldset>
+            <Toggle label="Player Focus Mode (Video)" active={dmeFocusMode} onClick={toggleDmeFocusMode} />
             <Toggle label="Simplified View (Hide Images)" active={isSimplifiedMode} onClick={toggleSimplifiedMode} />
             <Toggle label="Tooltips" active={tooltipsEnabled} onClick={toggleTooltips} />
           </div>
