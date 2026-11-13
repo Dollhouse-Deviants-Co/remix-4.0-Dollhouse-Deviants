@@ -26,6 +26,7 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Safety = lazy(() => import('./pages/Safety'));
 const TrevorProject = lazy(() => import('./pages/TrevorProject'));
+const Osint = lazy(() => import('./pages/Osint'));
 const UserProfile = lazy(() => import('./pages/UserProfile'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const SplashGate = lazy(() => import('./pages/SplashGate'));
@@ -81,6 +82,8 @@ export default function App() {
                 </Suspense>
               } />
               <Route path="/creations" element={<Creations />} />
+              {/* Deviant OSINT is free and public — deliberately NOT inside ProtectedRoute (/studio is admin-only). */}
+              <Route path="/osint" element={<Osint />} />
               <Route path="/circuit" element={<Circuit />} />
               <Route path="/echoes" element={<Echoes />} />
               <Route path="/about" element={<About />} />
