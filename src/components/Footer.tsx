@@ -113,6 +113,7 @@ export default function Footer() {
             <li><Link to="/compliance" className="text-[#FF69B4] hover:text-white transition-colors">2257 Compliance</Link></li>
             <li><Link to="/privacy" className="text-[#FF69B4] hover:text-white transition-colors">Privacy & Consent</Link></li>
             <li><Link to="/terms" className="text-[#FF69B4] hover:text-white transition-colors">Terms of Service</Link></li>
+            <li><a href="https://mastodon.social/@SonjaOnFire" target="_blank" rel="me noopener noreferrer" className="text-[#FF69B4] hover:text-white transition-colors">Mastodon</a></li>
           </ul>
         </div>
       </div>
