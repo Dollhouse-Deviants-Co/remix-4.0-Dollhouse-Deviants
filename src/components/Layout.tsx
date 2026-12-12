@@ -18,6 +18,7 @@ const PRIMARY_NAV: { to: string; label: string; note?: string }[] = [
   { to: '/circuit', label: 'Circuit' },
   { to: '/creations', label: 'Creations' },
   { to: '/echoes', label: 'Echoes' },
+  { to: '/connect', label: 'Connect' },
   { to: '/vault', label: 'Vault', note: '18+' },
 ];
 
