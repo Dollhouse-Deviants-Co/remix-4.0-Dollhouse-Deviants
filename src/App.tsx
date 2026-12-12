@@ -36,6 +36,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import TrevorBanner from './components/TrevorBanner';
 import TrevorToast from './components/TrevorToast';
 import AccessibilityMenu from './components/AccessibilityMenu';
+import LargeScrollbar from './components/LargeScrollbar';
 import ScrollToTop from './components/ScrollToTop';
 import LoadingScreen from './components/LoadingScreen';
 
@@ -58,6 +59,7 @@ export default function App() {
           <TrevorBanner />
           <TrevorToast />
           <AccessibilityMenu />
+          <LargeScrollbar />
           <Suspense fallback={<LoadingScreen />}>
             <Routes>
               <Route path="/" element={<Hub />} />
