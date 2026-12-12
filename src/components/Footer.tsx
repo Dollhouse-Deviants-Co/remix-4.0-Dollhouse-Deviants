@@ -40,7 +40,7 @@ export default function Footer() {
   const paypalId = "AZVCASBGAJ8AL"; 
   
   // 2. This is your new, correctly-sized Media Kit direct download link
-  const mediaKitUrl = "https://drive.google.com/uc?export=download&id=1a0cLF-MOWv43YIt_XFtTuaiNoZmaEceD";
+  const mediaKitUrl = "/media-kit.pdf";
 
   return (
     <footer className="bg-black text-zinc-400 py-16 px-8 border-t border-zinc-900 mt-auto">

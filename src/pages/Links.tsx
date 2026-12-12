@@ -9,8 +9,7 @@ import { ExternalLink, Download, Code2, Briefcase, Camera, MessageCircle, AtSign
  * Facebook and Snapchat are deliberately excluded (Sonja, 2026-12-12).
  * Adult links never appear here; the public site stays PG-13.
  */
-const MEDIA_KIT_URL =
-  'https://drive.google.com/uc?export=download&id=1a0cLF-MOWv43YIt_XFtTuaiNoZmaEceD';
+const MEDIA_KIT_URL = '/media-kit.pdf';
 
 interface LinkItem {
   label: string;
