@@ -74,6 +74,7 @@ export default function Footer() {
             <li><Link to="/circuit" className="text-[#FF69B4] hover:text-white transition-colors">The Circuit</Link></li>
             <li><Link to="/creations" className="text-[#FF69B4] hover:text-white transition-colors">The Gallery</Link></li>
             <li><Link to="/echoes" className="text-[#FF69B4] hover:text-white transition-colors">The Echoes</Link></li>
+            <li><Link to="/links" className="text-[#FF69B4] hover:text-white transition-colors">Connect With Sonja</Link></li>
             <li><Link to="/vault" className="text-[#FF69B4] hover:text-white transition-colors italic">The Vault (18+)</Link></li>
           </ul>
         </div>

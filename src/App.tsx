@@ -21,6 +21,7 @@ const Echoes = lazy(() => import('./pages/Echoes'));
 const About = lazy(() => import('./pages/About'));
 const OurStory = lazy(() => import('./pages/OurStory'));
 const Support = lazy(() => import('./pages/Support'));
+const Links = lazy(() => import('./pages/Links'));
 const Compliance = lazy(() => import('./pages/Compliance'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -90,6 +91,8 @@ export default function App() {
               <Route path="/echoes" element={<Echoes />} />
               <Route path="/about" element={<About />} />
               <Route path="/our-story" element={<OurStory />} />
+              <Route path="/links" element={<Links />} />
+              <Route path="/connect" element={<Links />} />
               <Route path="/support" element={<Support />} />
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/compliance" element={<Compliance />} />
