@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Layout from '../components/Layout';
 import { Link } from 'react-router-dom';
@@ -9,6 +9,7 @@ import RotateCcw from 'lucide-react/dist/esm/icons/rotate-ccw';
 import Sticker from 'lucide-react/dist/esm/icons/sticker';
 import Clapperboard from 'lucide-react/dist/esm/icons/clapperboard';
 import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right';
+import { useAccess } from '../context/AccessibilityContext';
 
 const MINT = '#7CF5D3';
 const PINK = '#FF1E89';
@@ -375,6 +376,58 @@ const PINKIE_ON_THE_JOB = [
   },
 ];
 
+/* Matrix build rain — real source + live build log rolling over the
+   watch kitties, recorded on the Pro 8 external display 2026-12-14.
+   Decorative B-roll in a framed window between the nav and the footer,
+   one screen tall instead of stretched over the whole page height, so
+   the code lines stay small, sharp, and readable — more script visible
+   at once. Default is on and scrolling.
+   Deviant Controls Safe Motion (or the OS reduced-motion setting)
+   freezes the loop exactly where it is; it never disappears. */
+function MatrixRainBackdrop() {
+  const osReduceMotion = useReducedMotion();
+  const { reduceMotion: safeMotion } = useAccess();
+  const freeze = Boolean(osReduceMotion) || safeMotion;
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (freeze) {
+      video.pause();
+    } else {
+      void video.play().catch(() => undefined);
+    }
+  }, [freeze]);
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Sticky viewport-height window: taller and wider than the old
+          full-page crop, sits between nav and footer, and scrolls away
+          before the footer instead of covering it. Because the window
+          is one screen tall instead of the whole page tall, the video
+          is no longer upscaled several times over — lines render near
+          native size, so more script shows and it reads sharper. */}
+      <div className="sticky top-3 ml-[calc(50%-50vw+0.75rem)] h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] overflow-hidden rounded-3xl border border-[#7CF5D3]/25 bg-black shadow-[inset_0_0_80px_rgba(0,0,0,0.55)] md:top-6 md:ml-[calc(50%-50vw+1.5rem)] md:h-[calc(100dvh-3rem)] md:w-[calc(100vw-3rem)]">
+        <video
+          ref={videoRef}
+          src="/matrix-build-rain-loop.mp4"
+          poster="/matrix-build-rain-poster.jpg"
+          autoPlay={!freeze}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          tabIndex={-1}
+          className="absolute inset-0 h-full w-full object-cover opacity-60 [filter:brightness(1.35)_contrast(1.12)_saturate(1.25)]"
+        />
+        {/* Light scrim so page text stays readable over the brighter code. */}
+        <div className="absolute inset-0 bg-black/25" />
+      </div>
+    </div>
+  );
+}
+
 export default function DevLocker() {
   return (
     <Layout>
@@ -387,6 +440,7 @@ export default function DevLocker() {
       </Helmet>
 
       <div className="relative min-h-screen overflow-hidden bg-[#0a0a0a] text-[#E5E5E5]">
+        <MatrixRainBackdrop />
         <CircuitBackdrop />
         <main className="relative mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
           <header className="mb-12 text-center md:mb-16">
