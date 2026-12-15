@@ -342,7 +342,7 @@ const STICKERS = [
     alt: 'Pinkie, the pink robot, hammer in hand at the Dollhouse Deviants workbench',
     name: 'Pinkie',
     blurb: 'Pinkie, the pink robot. Auditor, mascot, quality control — she signs off on every build.',
-    border: MINT,
+    border: PINK,
   },
   {
     img: null,
@@ -446,13 +446,13 @@ export default function DevLocker() {
         <CircuitBackdrop />
         <main className="relative mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
           <header className="mb-12 text-center md:mb-16">
-            <p className="mb-4 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.3em]" style={{ color: MINT }}>
+            <p className="mx-auto mb-4 flex w-fit items-center justify-center gap-2 box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1 font-mono text-sm font-bold uppercase tracking-[0.3em] [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)]" style={{ color: MINT }}>
               <CircuitBoard size={16} aria-hidden="true" /> Dollhouse Deviants — The Workbench
             </p>
-            <h1 className="text-5xl font-black uppercase tracking-tighter text-white drop-shadow-[0_0_20px_rgba(255,30,137,0.4)] md:text-7xl">
+            <h1 className="mx-auto w-fit box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1 text-5xl font-black uppercase tracking-tighter text-white drop-shadow-[0_0_20px_rgba(255,30,137,0.4)] md:text-7xl">
               The <span className="text-[#FF1E89]">DEV</span> Locker
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
+            <p className="mx-auto mt-6 w-fit max-w-2xl box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1 text-lg font-medium leading-relaxed text-zinc-100 [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)] md:text-xl">
               Where the code lives. Watch a build snap together, catch the recorded
               sessions, and take home the pieces as stickers. The Locker shows you
               how it&apos;s made — the Boutique is where you take a piece home.
@@ -465,11 +465,11 @@ export default function DevLocker() {
           <section aria-labelledby="build-sessions" className="mt-16">
             <div className="mb-6 flex items-center gap-3">
               <Clapperboard size={22} style={{ color: PINK }} aria-hidden="true" />
-              <h2 id="build-sessions" className="text-2xl font-black uppercase tracking-widest text-white md:text-3xl">
-                Build sessions
+              <h2 id="build-sessions" className="text-2xl font-black uppercase tracking-widest text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)] md:text-3xl box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1">
+                <span style={{ color: PINK }}>Build</span> sessions
               </h2>
             </div>
-            <p className="mb-8 max-w-2xl text-sm leading-relaxed text-zinc-400">
+            <p className="mb-8 w-fit max-w-2xl box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1 text-base font-medium leading-relaxed text-zinc-100 [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)]">
               Sonja records build sessions as she ships. The simulation above is the
               preview — the real tapes land here, firsthand, no edits hiding the work.
             </p>
@@ -507,11 +507,11 @@ export default function DevLocker() {
           <section aria-labelledby="sticker-lineup" className="mt-16">
             <div className="mb-6 flex items-center gap-3">
               <Sticker size={22} style={{ color: MINT }} aria-hidden="true" />
-              <h2 id="sticker-lineup" className="text-2xl font-black uppercase tracking-widest text-white md:text-3xl">
-                The sticker line
+              <h2 id="sticker-lineup" className="text-2xl font-black uppercase tracking-widest text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)] md:text-3xl box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1">
+                The <span style={{ color: PINK }}>sticker</span> line
               </h2>
             </div>
-            <p className="mb-8 max-w-2xl text-sm leading-relaxed text-zinc-400">
+            <p className="mb-8 w-fit max-w-2xl box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1 text-base font-medium leading-relaxed text-zinc-100 [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)]">
               Every sticker is a piece of the build — the coder girl, Pinkie, and the
               board itself. They drop in the Boutique. Same art, same colors, stuck
               to whatever you own.
@@ -544,8 +544,8 @@ export default function DevLocker() {
                       </svg>
                     )}
                   </div>
-                  <h3 className="text-lg font-black uppercase tracking-wide text-white">{sticker.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{sticker.blurb}</p>
+                  <h3 className="text-lg font-black uppercase tracking-wide" style={{ color: sticker.border }}>{sticker.name}</h3>
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-zinc-200">{sticker.blurb}</p>
                   <p className="mt-4 font-mono text-[11px] uppercase tracking-widest" style={{ color: sticker.border }}>
                     Sticker — dropping in the Boutique
                   </p>
@@ -562,10 +562,10 @@ export default function DevLocker() {
 
           {/* Pinkie on the job */}
           <section aria-labelledby="pinkie-on-the-job" className="mt-16">
-            <h2 id="pinkie-on-the-job" className="mb-2 text-2xl font-black uppercase tracking-widest text-white md:text-3xl">
-              Pinkie <span style={{ color: PINK }}>on the job</span>
+            <h2 id="pinkie-on-the-job" className="mb-2 text-2xl font-black uppercase tracking-widest text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)] md:text-3xl box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1">
+              <span style={{ color: PINK }}>Pinkie</span> on the job
             </h2>
-            <p className="mb-8 max-w-2xl text-sm leading-relaxed text-zinc-400">
+            <p className="mb-8 w-fit max-w-2xl box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1 text-base font-medium leading-relaxed text-zinc-100 [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_0_3px_rgba(0,0,0,0.9)]">
               The pink robot herself. She builds, she dusts, she cleans up after
               the build — the shop doesn&apos;t run without her.
             </p>
@@ -578,7 +578,7 @@ export default function DevLocker() {
                     className="h-48 w-full object-cover"
                     loading="lazy"
                   />
-                  <figcaption className="p-4 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+                  <figcaption className="p-4 font-mono text-xs font-bold uppercase tracking-widest text-zinc-100">
                     {shot.caption}
                   </figcaption>
                 </figure>
@@ -587,7 +587,7 @@ export default function DevLocker() {
           </section>
 
           <footer className="mt-16 text-center">
-            <p className="font-mono text-base font-bold uppercase tracking-[0.3em] text-zinc-100 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)] md:text-xl">
+            <p className="mx-auto w-fit box-decoration-clone rounded-md bg-[#121212]/75 px-2 py-1 font-mono text-base font-bold uppercase tracking-[0.3em] text-zinc-100 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)] md:text-xl">
               Built in the open. <span style={{ color: MINT }}>Mint cyan traces</span>,{' '}
               <span style={{ color: PINK }}>neon pink solder</span>.
             </p>
