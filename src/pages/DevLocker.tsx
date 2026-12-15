@@ -402,13 +402,14 @@ function MatrixRainBackdrop() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      {/* Sticky viewport-height window: taller and wider than the old
-          full-page crop, sits between nav and footer, and scrolls away
-          before the footer instead of covering it. Because the window
-          is one screen tall instead of the whole page tall, the video
-          is no longer upscaled several times over — lines render near
-          native size, so more script shows and it reads sharper. */}
-      <div className="sticky top-3 ml-[calc(50%-50vw+0.75rem)] h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] overflow-hidden rounded-3xl border border-[#7CF5D3]/25 bg-black shadow-[inset_0_0_80px_rgba(0,0,0,0.55)] md:top-6 md:ml-[calc(50%-50vw+1.5rem)] md:h-[calc(100dvh-3rem)] md:w-[calc(100vw-3rem)]">
+      {/* Framed window filling the whole page area between nav and
+          footer, top to bottom. Inside it, the video layer is sticky
+          and one screen tall, so the code fills the window wherever
+          you are on the page — including all the way down past the
+          closing line — without being upscaled to page height. Lines
+          render near native size: smaller, sharper, more script. */}
+      <div className="absolute top-3 bottom-3 left-1/2 w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-clip rounded-3xl border border-[#7CF5D3]/25 bg-black shadow-[inset_0_0_80px_rgba(0,0,0,0.55)] md:top-6 md:bottom-6 md:w-[calc(100vw-3rem)]">
+       <div className="sticky top-3 h-[calc(100dvh-1.5rem)] overflow-clip md:top-6 md:h-[calc(100dvh-3rem)]">
         <video
           ref={videoRef}
           src="/matrix-build-rain-loop.mp4"
@@ -423,6 +424,7 @@ function MatrixRainBackdrop() {
         />
         {/* Light scrim so page text stays readable over the brighter code. */}
         <div className="absolute inset-0 bg-black/25" />
+       </div>
       </div>
     </div>
   );
@@ -439,7 +441,7 @@ export default function DevLocker() {
         />
       </Helmet>
 
-      <div className="relative min-h-screen overflow-hidden bg-[#0a0a0a] text-[#E5E5E5]">
+      <div className="relative min-h-screen overflow-x-clip bg-[#0a0a0a] text-[#E5E5E5]">
         <MatrixRainBackdrop />
         <CircuitBackdrop />
         <main className="relative mx-auto max-w-6xl px-6 py-16 md:px-10 md:py-24">
@@ -585,8 +587,9 @@ export default function DevLocker() {
           </section>
 
           <footer className="mt-16 text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500">
-              Built in the open. Mint cyan traces, neon pink solder.
+            <p className="font-mono text-base font-bold uppercase tracking-[0.3em] text-zinc-100 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)] md:text-xl">
+              Built in the open. <span style={{ color: MINT }}>Mint cyan traces</span>,{' '}
+              <span style={{ color: PINK }}>neon pink solder</span>.
             </p>
           </footer>
         </main>

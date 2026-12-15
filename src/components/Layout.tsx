@@ -75,7 +75,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [isSimplifiedMode]);
 
   return (
-    <div className="min-h-screen bg-black flex flex-col relative overflow-x-hidden font-sans selection:bg-magenta-500/30 selection:text-white">
+    <div className="min-h-screen bg-black flex flex-col relative overflow-x-clip font-sans selection:bg-magenta-500/30 selection:text-white">
       {/* Skip to Content Link */}
       <a 
         href="#main-content" 
