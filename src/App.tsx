@@ -12,7 +12,7 @@ import { AccessibilityProvider } from './context/AccessibilityContext';
 import Hub from './pages/Hub';
 
 // LAZY PAGES (Heavy or Secondary)
-const Vault = lazy(() => import('./pages/Vault'));
+const DevLocker = lazy(() => import('./pages/DevLocker'));
 const Studio = lazy(() => import('./pages/Studio'));
 const Boutique = lazy(() => import('./pages/Boutique'));
 const Creations = lazy(() => import('./pages/Creations'));
@@ -21,17 +21,17 @@ const Echoes = lazy(() => import('./pages/Echoes'));
 const About = lazy(() => import('./pages/About'));
 const OurStory = lazy(() => import('./pages/OurStory'));
 const Support = lazy(() => import('./pages/Support'));
-const Compliance = lazy(() => import('./pages/Compliance'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Safety = lazy(() => import('./pages/Safety'));
+const TrevorProject = lazy(() => import('./pages/TrevorProject'));
+const Osint = lazy(() => import('./pages/Osint'));
 const UserProfile = lazy(() => import('./pages/UserProfile'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
-const SplashGate = lazy(() => import('./pages/SplashGate'));
-const VaultGate = lazy(() => import('./pages/VaultGate'));
 
 import { ProtectedRoute } from './components/ProtectedRoute';
 import TrevorBanner from './components/TrevorBanner';
+import TrevorToast from './components/TrevorToast';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import ScrollToTop from './components/ScrollToTop';
 import LoadingScreen from './components/LoadingScreen';
@@ -53,16 +53,15 @@ export default function App() {
         <Router>
           <ScrollToTop />
           <TrevorBanner />
+          <TrevorToast />
           <AccessibilityMenu />
           <Suspense fallback={<LoadingScreen />}>
             <Routes>
               <Route path="/" element={<Hub />} />
               <Route path="/hub" element={<Hub />} />
-              <Route path="/gate" element={<SplashGate />} />
-              <Route path="/vault-gate" element={<VaultGate />} />
-              <Route path="/vault" element={
+              <Route path="/dev-locker" element={
                 <Suspense fallback={<LoadingScreen />}>
-                  <Vault />
+                  <DevLocker />
                 </Suspense>
               } />
               <Route path="/studio" element={
@@ -78,16 +77,18 @@ export default function App() {
                 </Suspense>
               } />
               <Route path="/creations" element={<Creations />} />
+              {/* Deviant OSINT is free and public — deliberately NOT inside ProtectedRoute (/studio is admin-only). */}
+              <Route path="/osint" element={<Osint />} />
               <Route path="/circuit" element={<Circuit />} />
               <Route path="/echoes" element={<Echoes />} />
               <Route path="/about" element={<About />} />
               <Route path="/our-story" element={<OurStory />} />
               <Route path="/support" element={<Support />} />
               <Route path="/admin" element={<AdminDashboard />} />
-              <Route path="/compliance" element={<Compliance />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/safety" element={<Safety />} />
+              <Route path="/trevor-project" element={<TrevorProject />} />
               <Route path="/profile" element={<UserProfile />} />
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
