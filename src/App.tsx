@@ -34,6 +34,7 @@ import TrevorBanner from './components/TrevorBanner';
 import TrevorToast from './components/TrevorToast';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import ScrollToTop from './components/ScrollToTop';
+import AnalyticsTracker from './components/AnalyticsTracker';
 import LoadingScreen from './components/LoadingScreen';
 
 export default function App() {
@@ -52,6 +53,7 @@ export default function App() {
       <AuthProvider>
         <Router>
           <ScrollToTop />
+          <AnalyticsTracker />
           <TrevorBanner />
           <TrevorToast />
           <AccessibilityMenu />

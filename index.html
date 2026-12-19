@@ -80,7 +80,9 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-PH7EKTY21Q');
+      // SPA: AnalyticsTracker (React Router) sends one page_view per route,
+      // first route included — so the initial config must not send one too.
+      gtag('config', 'G-PH7EKTY21Q', { send_page_view: false });
     </script>
   </head>
   <body>
