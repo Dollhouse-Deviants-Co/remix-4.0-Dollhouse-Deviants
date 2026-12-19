@@ -10,6 +10,7 @@ import Sticker from 'lucide-react/dist/esm/icons/sticker';
 import Clapperboard from 'lucide-react/dist/esm/icons/clapperboard';
 import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right';
 import { useAccess } from '../context/AccessibilityContext';
+import AppsCatalog from '../components/AppsCatalog';
 
 const MINT = '#7CF5D3';
 const PINK = '#FF1E89';
@@ -460,6 +461,8 @@ export default function DevLocker() {
           </header>
 
           <WatchItBuild />
+
+          <AppsCatalog />
 
           {/* Build sessions shelf */}
           <section aria-labelledby="build-sessions" className="mt-16">
