@@ -15,7 +15,7 @@ import { Settings, Brain } from 'lucide-react';
  */
 export default function AccessibilityMenu() {
   const [isOpen, setIsOpen] = useState(false);
-  const { focusMode, toggleFocus, reduceMotion, toggleMotion, dyslexicFont, toggleFont, highContrast, toggleContrast, colorBlindPalette, setColorBlindPalette, lightMode, toggleLightMode, isSimplifiedMode, toggleSimplifiedMode, tooltipsEnabled, toggleTooltips, videoPalette, setVideoPalette, dmeFocusMode, toggleDmeFocusMode } = useAccess();
+  const { focusMode, toggleFocus, reduceMotion, toggleMotion, dyslexicFont, toggleFont, highContrast, toggleContrast, colorBlindPalette, setColorBlindPalette, lightMode, toggleLightMode, isSimplifiedMode, toggleSimplifiedMode, tooltipsEnabled, toggleTooltips, largeScrollbar, toggleLargeScrollbar, scrollbarWidth, setScrollbarWidth, videoPalette, setVideoPalette, dmeFocusMode, toggleDmeFocusMode } = useAccess();
   const boxRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -227,6 +227,25 @@ export default function AccessibilityMenu() {
             <Toggle label="Player Focus Mode (Video)" active={dmeFocusMode} onClick={toggleDmeFocusMode} />
             <Toggle label="Simplified View (Hide Images)" active={isSimplifiedMode} onClick={toggleSimplifiedMode} />
             <Toggle label="Tooltips" active={tooltipsEnabled} onClick={toggleTooltips} />
+            <Toggle label="Large Scrollbar" active={largeScrollbar} onClick={toggleLargeScrollbar} />
+            {largeScrollbar && (
+              <div className="w-full text-left p-4 rounded-lg border bg-zinc-800 border-zinc-700">
+                <label htmlFor="dd-scrollbar-width" className="text-xs font-bold text-zinc-400 uppercase tracking-widest">
+                  Scrollbar Width: {scrollbarWidth}px
+                </label>
+                <input
+                  id="dd-scrollbar-width"
+                  type="range"
+                  min={24}
+                  max={64}
+                  step={2}
+                  value={scrollbarWidth}
+                  onChange={(e) => setScrollbarWidth(Number(e.target.value))}
+                  className="w-full mt-3 h-10 accent-[#FF1E89]"
+                  aria-label="Scrollbar width in pixels"
+                />
+              </div>
+            )}
           </div>
 
           <p className="mt-6 text-[11px] text-zinc-600 uppercase leading-relaxed italic border-t border-zinc-900 pt-6">

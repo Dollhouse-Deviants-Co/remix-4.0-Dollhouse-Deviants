@@ -21,6 +21,8 @@ const Echoes = lazy(() => import('./pages/Echoes'));
 const About = lazy(() => import('./pages/About'));
 const OurStory = lazy(() => import('./pages/OurStory'));
 const Support = lazy(() => import('./pages/Support'));
+const Links = lazy(() => import('./pages/Links'));
+const Compliance = lazy(() => import('./pages/Compliance'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Safety = lazy(() => import('./pages/Safety'));
@@ -33,6 +35,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import TrevorBanner from './components/TrevorBanner';
 import TrevorToast from './components/TrevorToast';
 import AccessibilityMenu from './components/AccessibilityMenu';
+import LargeScrollbar from './components/LargeScrollbar';
 import ScrollToTop from './components/ScrollToTop';
 import AnalyticsTracker from './components/AnalyticsTracker';
 import LoadingScreen from './components/LoadingScreen';
@@ -57,6 +60,7 @@ export default function App() {
           <TrevorBanner />
           <TrevorToast />
           <AccessibilityMenu />
+          <LargeScrollbar />
           <Suspense fallback={<LoadingScreen />}>
             <Routes>
               <Route path="/" element={<Hub />} />
@@ -85,6 +89,8 @@ export default function App() {
               <Route path="/echoes" element={<Echoes />} />
               <Route path="/about" element={<About />} />
               <Route path="/our-story" element={<OurStory />} />
+              <Route path="/links" element={<Links />} />
+              <Route path="/connect" element={<Links />} />
               <Route path="/support" element={<Support />} />
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/privacy" element={<Privacy />} />

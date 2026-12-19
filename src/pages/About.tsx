@@ -96,7 +96,7 @@ export default function About() {
           Join the <span className="text-[#FF69B4]">Collective.</span>
         </h2>
         <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
-          <a href="https://drive.google.com/file/d/1xAhAvD821tWoYjh1dbAlxKiM8N2TqWWN/view?usp=sharing" 
+          <a href="/media-kit.pdf" 
              target="_blank" 
              rel="noopener noreferrer"
              className="px-12 py-4 bg-white text-black font-bold uppercase tracking-widest text-xs hover:bg-[#FF1E89] hover:text-white transition-all shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(255,30,137,0.5)]">

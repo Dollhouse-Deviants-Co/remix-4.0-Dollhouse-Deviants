@@ -36,6 +36,8 @@ interface AccessProps {
   dyslexicFont: boolean; toggleFont: () => void;
   highContrast: boolean; toggleContrast: () => void;
   tooltipsEnabled: boolean; toggleTooltips: () => void;
+  largeScrollbar: boolean; toggleLargeScrollbar: () => void;
+  scrollbarWidth: number; setScrollbarWidth: (w: number) => void;
   colorBlindPalette: ColorBlindPalette; setColorBlindPalette: (p: ColorBlindPalette) => void;
   /** @deprecated Derived from colorBlindPalette (palette !== 'none')). Kept for compatibility. */
   colorBlindMode: boolean;
@@ -66,6 +68,8 @@ interface StoredSettings {
   dyslexicFont: boolean;
   highContrast: boolean;
   tooltipsEnabled: boolean;
+  largeScrollbar: boolean;
+  scrollbarWidth: number;
   colorBlindPalette: ColorBlindPalette;
   lightMode: boolean;
   isSimplifiedMode: boolean;
@@ -80,6 +84,8 @@ const DEFAULTS: StoredSettings = {
   dyslexicFont: false,
   highContrast: false,
   tooltipsEnabled: true,
+  largeScrollbar: true,
+  scrollbarWidth: 50,
   colorBlindPalette: 'none',
   lightMode: false,
   isSimplifiedMode: false,
@@ -93,6 +99,9 @@ const toBool = (v: unknown, fallback: boolean): boolean =>
 
 const toStringArray = (v: unknown): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+
+const clampScrollbarWidth = (v: unknown): number =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(64, Math.max(24, Math.round(v))) : DEFAULTS.scrollbarWidth;
 
 const toVideoPalette = (v: unknown): 'site' | ColorBlindPalette =>
   v === 'site' || isColorBlindPalette(v) ? v : DEFAULTS.videoPalette;
@@ -159,6 +168,8 @@ function loadInitialSettings(): StoredSettings {
       dyslexicFont: toBool(s.dyslexicFont, DEFAULTS.dyslexicFont),
       highContrast: toBool(s.highContrast, DEFAULTS.highContrast),
       tooltipsEnabled: toBool(s.tooltipsEnabled, DEFAULTS.tooltipsEnabled),
+      largeScrollbar: toBool(s.largeScrollbar, DEFAULTS.largeScrollbar),
+      scrollbarWidth: clampScrollbarWidth(s.scrollbarWidth),
       colorBlindPalette: palette,
       lightMode: toBool(s.lightMode, DEFAULTS.lightMode),
       isSimplifiedMode: toBool(s.isSimplifiedMode, legacySimplified ?? DEFAULTS.isSimplifiedMode),
@@ -193,6 +204,8 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
   const [dyslexicFont, setDyslexicFont] = useState(initial.dyslexicFont);
   const [highContrast, setHighContrast] = useState(initial.highContrast);
   const [tooltipsEnabled, setTooltipsEnabled] = useState(initial.tooltipsEnabled);
+  const [largeScrollbar, setLargeScrollbar] = useState(initial.largeScrollbar);
+  const [scrollbarWidth, setScrollbarWidthState] = useState(initial.scrollbarWidth);
   const [colorBlindPalette, setColorBlindPaletteState] = useState<ColorBlindPalette>(initial.colorBlindPalette);
   const [lightMode, setLightMode] = useState(initial.lightMode);
   const [isSimplifiedMode, setIsSimplifiedMode] = useState(initial.isSimplifiedMode);
@@ -218,6 +231,8 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       dyslexicFont,
       highContrast,
       tooltipsEnabled,
+      largeScrollbar,
+      scrollbarWidth,
       colorBlindPalette,
       lightMode,
       isSimplifiedMode,
@@ -233,7 +248,7 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       // Storage may be unavailable (private mode); the cookie below still persists.
     }
     writeCookie(STORE_KEY, raw);
-  }, [focusMode, reduceMotion, dyslexicFont, highContrast, tooltipsEnabled, colorBlindPalette, lightMode, isSimplifiedMode, videoPalette, dmeFocusMode, dmeCurtainsLifted]);
+  }, [focusMode, reduceMotion, dyslexicFont, highContrast, tooltipsEnabled, largeScrollbar, scrollbarWidth, colorBlindPalette, lightMode, isSimplifiedMode, videoPalette, dmeFocusMode, dmeCurtainsLifted]);
 
   // Apply classes to the body tag so styles ripple through the whole site.
   // Achromatopsia intentionally never touches lightMode: it ships its own
@@ -263,6 +278,8 @@ export const AccessibilityProvider: React.FC<{ children: React.ReactNode }> = ({
       dyslexicFont, toggleFont: () => setDyslexicFont(!dyslexicFont),
       highContrast, toggleContrast: () => setHighContrast(!highContrast),
       tooltipsEnabled, toggleTooltips: () => setTooltipsEnabled(!tooltipsEnabled),
+      largeScrollbar, toggleLargeScrollbar: () => setLargeScrollbar(!largeScrollbar),
+      scrollbarWidth, setScrollbarWidth: (w: number) => setScrollbarWidthState(clampScrollbarWidth(w)),
       colorBlindPalette, setColorBlindPalette,
       colorBlindMode: colorBlindPalette !== 'none', toggleColorBlind,
       lightMode, toggleLightMode: () => setLightMode(!lightMode),

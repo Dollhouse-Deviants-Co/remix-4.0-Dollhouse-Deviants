@@ -21,7 +21,7 @@ export default function Footer() {
   const { user, loginWithGoogle, logout } = useAuth();
 
   // This is your new, correctly-sized Media Kit direct download link
-  const mediaKitUrl = "https://drive.google.com/uc?export=download&id=1a0cLF-MOWv43YIt_XFtTuaiNoZmaEceD";
+  const mediaKitUrl = "/media-kit.pdf";
 
   return (
     <footer className="bg-black text-zinc-400 py-16 px-8 border-t border-zinc-900 mt-auto">
@@ -56,6 +56,8 @@ export default function Footer() {
             <li><Link to="/creations" className="text-[#FF69B4] hover:text-white transition-colors">The Gallery</Link></li>
             <li><Link to="/echoes" className="text-[#FF69B4] hover:text-white transition-colors">The Echoes</Link></li>
             <li><Link to="/dev-locker" className="text-[#FF69B4] hover:text-white transition-colors">The DEV Locker</Link></li>
+            <li><Link to="/links" className="text-[#FF69B4] hover:text-white transition-colors">Connect With Sonja</Link></li>
+            <li><Link to="/vault" className="text-[#FF69B4] hover:text-white transition-colors italic">The Vault (18+)</Link></li>
           </ul>
         </div>
 
@@ -93,6 +95,7 @@ export default function Footer() {
             <li><Link to="/trevor-project" className="text-[#FF69B4] hover:text-white transition-colors">What is The Trevor Project?</Link></li>
             <li><Link to="/privacy" className="text-[#FF69B4] hover:text-white transition-colors">Privacy & Consent</Link></li>
             <li><Link to="/terms" className="text-[#FF69B4] hover:text-white transition-colors">Terms of Service</Link></li>
+            <li><a href="https://mastodon.social/@SonjaOnFire" target="_blank" rel="me noopener noreferrer" className="text-[#FF69B4] hover:text-white transition-colors">Mastodon</a></li>
           </ul>
         </div>
       </div>
