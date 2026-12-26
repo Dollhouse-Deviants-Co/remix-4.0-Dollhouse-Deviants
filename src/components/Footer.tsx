@@ -94,6 +94,7 @@ export default function Footer() {
             <li><Link to="/safety" className="hover:text-[#FF69B4] transition-colors text-[#FF69B4]">Personal Safety & Site Security</Link></li>
             <li><Link to="/trevor-project" className="text-[#FF69B4] hover:text-white transition-colors">What is The Trevor Project?</Link></li>
             <li><Link to="/privacy" className="text-[#FF69B4] hover:text-white transition-colors">Privacy & Consent</Link></li>
+            <li><Link to="/social-hoppa/privacy" className="text-[#FF69B4] hover:text-white transition-colors">Social Hoppa' Privacy Policy</Link></li>
             <li><Link to="/terms" className="text-[#FF69B4] hover:text-white transition-colors">Terms of Service</Link></li>
             <li><a href="https://mastodon.social/@SonjaOnFire" target="_blank" rel="me noopener noreferrer" className="text-[#FF69B4] hover:text-white transition-colors">Mastodon</a></li>
           </ul>

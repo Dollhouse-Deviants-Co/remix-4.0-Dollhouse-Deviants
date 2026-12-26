@@ -24,6 +24,7 @@ const Support = lazy(() => import('./pages/Support'));
 const Links = lazy(() => import('./pages/Links'));
 const Compliance = lazy(() => import('./pages/Compliance'));
 const Privacy = lazy(() => import('./pages/Privacy'));
+const SocialHoppaPrivacy = lazy(() => import('./pages/SocialHoppaPrivacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Safety = lazy(() => import('./pages/Safety'));
 const TrevorProject = lazy(() => import('./pages/TrevorProject'));
@@ -94,6 +95,7 @@ export default function App() {
               <Route path="/support" element={<Support />} />
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/social-hoppa/privacy" element={<SocialHoppaPrivacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/safety" element={<Safety />} />
               <Route path="/trevor-project" element={<TrevorProject />} />
