@@ -13,10 +13,13 @@ service firebase.storage {
         || (
           request.auth != null
           && firestore.get(
-            /databases/(default)/documents/users/$(request.auth.uid)
+            /databases/(ai-studio-b0ef22e8-a23b-42f8-9de8-49a4c49d6e6e)/documents/users/$(request.auth.uid)
           ).data.role == 'architect'
         );
     }
+    // (Hardening 2026-12-30: the lookup previously pointed at the
+    // (default) Firestore database, but the app uses the named
+    // ai-studio database — architect checks read the wrong database.)
 
     match /gallery/studio/{fileName=**} {
       allow read: if true;
@@ -26,12 +29,12 @@ service firebase.storage {
       allow delete: if isArchitect();
     }
 
+    // BRICKWALLED (hardening 2026-12-30): the Vault is OFF on this site
+    // (Stripe prohibits adult content). No client may read or write
+    // vault files at all. Founder access, if ever needed, goes through
+    // the Firebase console / Admin SDK, which bypass these rules.
     match /gallery/vault/{fileName=**} {
-      allow read: if request.auth != null;
-      allow create, update: if isArchitect()
-        && request.resource.size < 20971520
-        && request.resource.contentType.matches('image/.*');
-      allow delete: if isArchitect();
+      allow read, write: if false;
     }
   }
 }
