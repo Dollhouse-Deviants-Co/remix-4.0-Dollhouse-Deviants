@@ -151,12 +151,30 @@ function DeviantScopeCard() {
       blurb="A light-bending visual instrument: four visualizer types over your own music and live streams, a live-only microphone mode that never records, playlists and a real queue, 30 languages, and the full Dollhouse Deviants Sensory Suite. Educational and performance tool in one."
     >
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <StatusChip label="Submitted to Amazon Appstore — in review" tone="pending" />
+        <StatusChip label="Live on Amazon Appstore" tone="live" />
+        <Tooltip content="Get Le'DeviantScope on the Amazon Appstore">
+          <a
+            href="https://www.amazon.com/gp/product/B0HWWKWVWW"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-store-product="le-deviantscope"
+            data-store-name="amazon-appstore"
+            className="inline-flex min-h-[48px] items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <img
+              src="/badges/amazon-appstore-badge.png"
+              alt="Available at Amazon Appstore — get Le'DeviantScope"
+              width={197}
+              height={58}
+              className="h-[58px] w-[197px]"
+            />
+          </a>
+        </Tooltip>
       </div>
       <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-300">
-        Submitted December 18, 2026 for Fire Tablets. The Amazon badge lands on
-        this card the day the listing goes live — this page never links an
-        install that isn&apos;t real yet.
+        Live December 21, 2026 for Fire Tablets. The 1.1.0 update — Deviant
+        NomosLock™ built in — is in Amazon review now and arrives as a free
+        update when it clears.
       </p>
     </CardShell>
   );
