@@ -4,7 +4,6 @@ import express, {
   type Request,
   type Response,
 } from "express";
-import { createServer as createViteServer } from "vite";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleAuth } from "google-auth-library";
@@ -102,7 +101,31 @@ const checkoutLimiter = rateLimit({
 async function startServer() {
   const app = express();
   app.disable("x-powered-by");
+  // Hardening 2026-12-30: the app sits behind the nginx reverse proxy on
+  // the same box. Trust only the loopback proxy so req.ip (and the
+  // rate limiters keyed on it) see the real client IP from
+  // X-Forwarded-For instead of every visitor appearing as 127.0.0.1.
+  app.set("trust proxy", "loopback");
   const PORT = Number(process.env.PORT ?? 8080);
+  // Bind loopback by default: nginx is the only intended caller.
+  // HOST=0.0.0.0 restores the old behaviour for container deployments.
+  const HOST = process.env.HOST ?? "127.0.0.1";
+
+  // Hardening 2026-12-30: dotfile paths (/.env, /.git, ...) are never
+  // served and never fall through to the SPA page — a real 404.
+  // /.well-known/ stays allowed (security.txt etc. live there).
+  app.use((req, res, next) => {
+    if (
+      req.path.startsWith("/.") &&
+      !req.path.startsWith("/.well-known/")
+    ) {
+      return res.status(404).json({
+        error: "not_found",
+        message: "Not found.",
+      });
+    }
+    return next();
+  });
 
   // Stripe webhook needs the raw body for signature verification, so it
   // is registered BEFORE the JSON parser below. See src/server/stripe.ts.
@@ -218,14 +241,25 @@ app.post(
   app.get("/api/checkout/config", checkoutConfig);
   app.post("/api/checkout", checkoutLimiter, createCheckoutSession);
 
-  // Vite middleware for development
+  // Vite middleware for development. Vite is imported dynamically so
+  // the production server bundle never loads (or needs) the dev
+  // toolchain — it is a devDependency only (hardening 2026-12-30).
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
     });
     app.use(vite.middlewares);
   } else {
+    // Hardening 2026-12-30: unmatched /api routes get a real JSON 404,
+    // not the SPA page (which masked broken routes and scanner probes).
+    app.use("/api", (_req, res) => {
+      res.status(404).json({
+        error: "not_found",
+        message: "Not found.",
+      });
+    });
     const distPath = path.join(process.cwd(), 'dist');
     
     // Serve static assets with long-term caching
@@ -243,8 +277,8 @@ app.post(
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`Server running on http://${HOST}:${PORT}`);
   });
 }
 
