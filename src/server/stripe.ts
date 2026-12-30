@@ -129,9 +129,15 @@ export async function createCheckoutSession(
 }
 
 /**
- * Webhook stub: verifies the Stripe signature when a webhook secret is
- * configured, logs checkout.session.completed, and does NOTHING else.
- * Fulfillment (delivery / Telegram unlock) is a separate, later step.
+ * Webhook stub: verifies the Stripe signature, logs
+ * checkout.session.completed, and does NOTHING else. Fulfillment
+ * (delivery / Telegram unlock) is a separate, later step.
+ *
+ * FAIL CLOSED (hardening 2026-12-30): if Stripe, the webhook secret, or
+ * the signature header is missing, the event is refused WITHOUT being
+ * parsed. An unverified event is never processed, not even for logging
+ * the payload — otherwise anyone could POST a forged
+ * checkout.session.completed the moment fulfillment exists.
  *
  * This route must stay registered with express.raw() (see server.ts) —
  * the JSON parser would destroy the raw body the signature covers.
@@ -144,26 +150,20 @@ export async function stripeWebhook(
   const signature = req.get("stripe-signature") ?? "";
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
+  if (!stripe || !webhookSecret || !signature) {
+    res.status(501).json({
+      error: "webhook_unavailable",
+      message: "Webhook is not configured.",
+    });
+    return;
+  }
+
   try {
-    let event: Stripe.Event;
-    if (stripe && webhookSecret && signature) {
-      event = stripe.webhooks.constructEvent(
-        req.body as Buffer,
-        signature,
-        webhookSecret,
-      );
-    } else {
-      // Test-mode stub without a configured secret: parse + log only.
-      // Nothing is fulfilled from an unverified event.
-      const payload = Buffer.isBuffer(req.body)
-        ? req.body.toString("utf8")
-        : "";
-      event = JSON.parse(payload) as Stripe.Event;
-      console.warn(
-        "[Stripe webhook] received without signature verification " +
-          "(no webhook secret configured). No fulfillment ran.",
-      );
-    }
+    const event = stripe.webhooks.constructEvent(
+      req.body as Buffer,
+      signature,
+      webhookSecret,
+    );
 
     if (event.type === "checkout.session.completed") {
       const session = event.data.object as Stripe.Checkout.Session;
