@@ -39,10 +39,14 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isArchitect();
     }
-    // Authenticated members may read vault metadata; only founder/architects write.
+    // BRICKWALLED (hardening 2026-12-30): the Vault is OFF on this site
+    // (Stripe prohibits adult content). No client may read or write vault
+    // metadata at all — not members, not architects. Founder access, if
+    // ever needed, goes through the Firebase console / Admin SDK, which
+    // bypass these rules. Do not soften without taking the Vault off
+    // Stripe's property first.
     match /vaultItems/{itemId} {
-      allow read: if request.auth != null;
-      allow write: if isArchitect();
+      allow read, write: if false;
     }
     // Members may use the social feed. Ownership restrictions can be added when
     // the Circuit feature is connected to Firestore.
@@ -74,9 +78,11 @@ service cloud.firestore {
           && resource.data.uid == request.auth.uid
         );
     }
-}    }
     // Public site settings are readable; only the founder may change settings
     // or read the private webhook document.
+    // (Hardening 2026-12-30: this match previously sat OUTSIDE the
+    // /databases/{database}/documents block due to a brace misplacement,
+    // so the rule did not cover the intended path.)
     match /config/{configId} {
       allow read: if isFounder() || isPublicConfig(configId);
       allow write: if isFounder();
