@@ -15,13 +15,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dollhousedeviants.com/" /> <meta property="og:title" content="Dollhouse Deviants | A Sanctuary for the Unconventional" />
     <meta property="og:description" content="Tearing down the walls and building doors. Join Sonja Kelley in a space designed for those who refuse to be curated." />
-    <meta property="og:image" content="/Group_posing_with_202604082344.webp" />
+    <meta property="og:image" content="https://dollhousedeviants.com/Group_posing_with_202604082344.webp" />
 
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://dollhousedeviants.com/" />
     <meta property="twitter:title" content="Dollhouse Deviants" />
     <meta property="twitter:description" content="A sanctuary for the unconventional. Built by Sonja Kelley." />
-    <meta property="twitter:image" content="/Group_posing_with_202604082344.webp" />
+    <meta property="twitter:image" content="https://dollhousedeviants.com/Group_posing_with_202604082344.webp" />
 
     <link rel="canonical" href="https://dollhousedeviants.com/" />
     <link rel="me" href="https://mastodon.social/@SonjaOnFire" />
@@ -29,16 +29,51 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sonja Kelley",
-      "url": "https://dollhousedeviants.com",
-      "jobTitle": "Lead Architect & Creator",
-      "knowsAbout": ["Transgender Advocacy", "Neurodiversity", "Digital Art", "Mental Health Support"],
-      "brand": {
-        "@type": "Brand",
-        "name": "Dollhouse Deviants",
-        "logo": "https://dollhousedeviants.com/dd-sfw-logo-no-main.webp"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://dollhousedeviants.com/#organization",
+          "name": "Dollhouse Deviants",
+          "url": "https://dollhousedeviants.com/",
+          "logo": "https://dollhousedeviants.com/dd-sfw-logo-no-main.webp",
+          "founder": { "@id": "https://dollhousedeviants.com/#sonja" },
+          "sameAs": [
+            "https://x.com/Sonja_On_Fire",
+            "https://www.instagram.com/sonja.on.fire",
+            "https://www.threads.com/@sonja.on.fire",
+            "https://bsky.app/profile/sonjaonfire.bsky.social",
+            "https://mastodon.social/@SonjaOnFire",
+            "https://github.com/musclehed03",
+            "https://dollhousedeviants.itch.io"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://dollhousedeviants.com/#sonja",
+          "name": "Sonja Kelley",
+          "alternateName": "Sonja-On-Fire",
+          "url": "https://dollhousedeviants.com/",
+          "jobTitle": "Lead Architect & Creator",
+          "worksFor": { "@id": "https://dollhousedeviants.com/#organization" },
+          "knowsAbout": ["Transgender Advocacy", "Neurodiversity", "Digital Art", "Mental Health Support"],
+          "sameAs": [
+            "https://x.com/Sonja_On_Fire",
+            "https://www.instagram.com/sonja.on.fire",
+            "https://www.threads.com/@sonja.on.fire",
+            "https://bsky.app/profile/sonjaonfire.bsky.social",
+            "https://mastodon.social/@SonjaOnFire",
+            "https://github.com/musclehed03",
+            "https://dollhousedeviants.itch.io"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://dollhousedeviants.com/#website",
+          "name": "Dollhouse Deviants",
+          "url": "https://dollhousedeviants.com/",
+          "publisher": { "@id": "https://dollhousedeviants.com/#organization" }
+        }
+      ]
     }
     </script>
 
