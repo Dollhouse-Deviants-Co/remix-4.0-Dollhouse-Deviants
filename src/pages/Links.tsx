@@ -6,7 +6,10 @@ import { ExternalLink, Download, Code2, Briefcase, Camera, MessageCircle, AtSign
  * Connect With Sonja — personal link hub.
  * These are Sonja's own accounts for connecting with her, NOT
  * Dollhouse Deviants brand socials (those come later, separately).
- * Facebook and Snapchat are deliberately excluded (Sonja, 2026-12-12).
+ * Facebook and Snapchat are deliberately excluded (Sonja, 2026-12-12) —
+ * that exclusion is for Sonja's personal accounts. The Dollhouse Deviants
+ * brand Facebook Page (created 2026-12-30) is listed separately below,
+ * clearly labeled as the brand, per Sonja's 2026-12-30 SEO decision.
  * Adult links never appear here; the public site stays PG-13.
  */
 const MEDIA_KIT_URL = '/media-kit.pdf';
@@ -99,6 +102,18 @@ const GROUPS: { title: string; items: LinkItem[] }[] = [
         href: 'https://t.me/sonja_gram',
         blurb: 'Sonja-On-Fire-Gram — dev notes and builds channel',
         icon: <Send size={22} />,
+      },
+    ],
+  },
+  {
+    title: 'Dollhouse Deviants — The Brand',
+    items: [
+      {
+        label: 'Facebook Page',
+        handle: 'Dollhouse Deviants',
+        href: 'https://www.facebook.com/DollhouseDeviants',
+        blurb: 'The brand’s Facebook Page — website features and new drops (not Sonja’s personal profile)',
+        icon: <Newspaper size={22} />,
       },
     ],
   },
